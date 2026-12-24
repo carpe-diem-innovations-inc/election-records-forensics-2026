@@ -61,6 +61,8 @@ a PASS/FAIL table. `--fast` skips OCR (~2 min instead of ~15). A weekly CI run d
 public, so this repo also acts as a **canary**: if the official source files are ever modified or removed,
 the badge above goes red.
 
+To build the original pinned set, the one that produced the published results, check out `v1.0.0` first.
+
 The same command is declared as data in `.verify/config.json` (`reproduce`: the command, its `--fast` variant, the pinned requirements, the manifest and the hardware class) so that any runner, ours or yours, can re-run it from a fresh clone in a fresh virtual environment and re-check the published files' manifest hashes in that clone, without parsing this README.
 
 ### Where it has been reproduced
@@ -93,7 +95,8 @@ threshold leaves open.
 **Hold the CPU and change the operating system across a Windows-to-Linux boundary: the output
 is identical. Hold the operating system and change the CPU: the same two files diverge, by the
 same amounts.** Python was pinned to 3.14.7 on every one of those four runs, and every
-dependency to the versions in `requirements.txt`.
+package in `requirements.txt` to its version at `v1.0.0`, which includes Pillow 12.3.0 (13.0.0 since 2026-12-24, see
+[CHANGELOG](CHANGELOG.md)).
 
 So the caveat in [LIMITATIONS](LIMITATIONS.md) is precise rather than cautious. ONNX inference
 varies by **CPU**, and on this pipeline the effect is bounded to two of sixteen OCR files,

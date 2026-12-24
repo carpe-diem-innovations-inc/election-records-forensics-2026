@@ -8,7 +8,8 @@
 #
 # The runtime pins in requirements.txt are not hygiene, they are the reproduction contract.
 # pikepdf, PyMuPDF, pdfminer.six, rapidocr-onnxruntime, onnxruntime, numpy, opencv-python,
-# Pillow and ds-store are the exact versions that produced the published data/ tree, and
+# Pillow and ds-store are pinned to the exact versions that produced the published data/ tree
+# (one exception, Pillow, below), and
 # manifest.json records the SHA-256 of every output they generated. Bumping any of them can
 # change a metadata field or an OCR character, which would break byte-identical reproduction
 # of results this project asks the world to check.
@@ -18,6 +19,11 @@
 # that to an automated pull request would be handing away the thing the repo exists to prove.
 # Those packages are therefore ignored, deliberately, and are reviewed by hand when there is a
 # reason to move.
+#
+# The exception: Pillow was raised by hand from 12.3.0 to 13.0.0 on 2026-12-24 for security
+# fixes. The pipeline was re-run first and every regenerated file matched data/ byte for byte
+# (one full run, on the owner's own computer: Windows, Zen 5; other processors not yet re-run).
+# No published byte changed, so the manifest and its timestamp stand. See CHANGELOG.md.
 #
 # Development and CI dependencies are a different matter entirely: they cannot touch the
 # published outputs, so they are updated automatically. pytest 8.4.2 -> 9.0.3 (PR #1,

@@ -21,7 +21,7 @@ Read this before citing anything here.
   Tools that default to cp437 will show mojibake in paths — the file *contents* and hashes are unaffected.
 - **OCR text is not bit-for-bit reproducible across machines.** `rapidocr-onnxruntime`/`onnxruntime` are
   pinned in `requirements.txt`, but ONNX inference varies slightly by CPU: an independent machine with the
-  exact pins reproduced 14 of 16 OCR files byte-identically and 2 with whitespace-level differences plus a
+  exact pins of `v1.0.0` reproduced 14 of 16 OCR files byte-identically and 2 with whitespace-level differences plus a
   single character flip. `trust_but_verify.py` therefore compares OCR output using a whitespace-normalized
   similarity threshold (≥ 99.5%) rather than raw bytes; the metadata outputs are compared byte-for-byte.
 - **The state-correlation posture data is secondary.** DOJ litigation "posture" per state came from news

@@ -1,7 +1,7 @@
 {
   "_comment": "Verification scope for election-records-forensics-2026. This repo already implemented all three stages and is the precedent the estate's verification doctrine was generalised from. 'works' now runs LOCALLY: the unit tests plus trust_but_verify.py --fast, which re-derives every metadata output from the official source archives and compares byte-for-byte. The full run including OCR (~15 min) is the deeper check and is what CI executes on every push; --fast keeps the push gate proportionate. Sources are not committed - corpus/ is gitignored and trust_but_verify fetches from the manifest URLs, checking each against its SHA-256 anchor.",
-  "venv": "election-records-forensics-2026",
-  "works": "python -m pytest tests/ -q && python scripts/trust_but_verify.py --fast",
+  "venv": "election-records-forensics-2026-pillow-13",
+  "works": "python -m pytest tests/ -q && python scripts/trust_but_verify.py --fast && python -c \"import re, importlib.metadata as m; p = dict(re.findall(r'(?m)^([\\w.-]+)==(\\S+)', open('requirements.txt').read())); bad = [k for k in p if m.version(k) != p[k]]; print('requirements.txt pins installed:', len(p) - len(bad), 'of', len(p), '- Pillow', m.version('Pillow')); raise SystemExit(bool(bad) or not p)\"",
   "_full_run": "python scripts/trust_but_verify.py   # includes OCR, ~15 min - run before a release, and read LIMITATIONS.md on OCR determinism first",
   "memory": "n/a - a one-shot forensics pipeline: pytest plus a reproduction run, both of which exit. Peak memory matters here and is bounded by the corpus, but there is no resident process, so a growth RATE is not the right instrument.",
   "reproduce": {
