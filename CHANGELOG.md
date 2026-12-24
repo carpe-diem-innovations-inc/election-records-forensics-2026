@@ -6,6 +6,32 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is da
 ## [Unreleased]
 ### Added
 - `.verify/config.json` declares a `reproduce` block (command, `--fast` variant, requirements, manifest, hardware class) so any fresh-clone runner can re-run `trust_but_verify.py` and re-check the published files' manifest hashes in the clone.
+### Changed
+- `.verify/config.json`: the local check now runs in an environment built from this `requirements.txt` and fails if an
+  installed version differs from its pin; the receipt shows the Pillow version it ran on.
+### Security
+- `Pillow` 12.3.0 -> 13.0.0 in `requirements.txt`. Pillow is a dependency of `rapidocr-onnxruntime` and `pikepdf`; no
+  script here imports it.
+  - What was run: on 2026-12-24, in a fresh environment with 13.0.0, the 12 unit tests and the full pipeline including OCR.
+    All 25 regenerated files (8 metadata files, 16 OCR files and `SCRUB_LOG.json`) are byte-identical to the published
+    ones. The 26th file in `manifest.json` is `data/README.md`, which the pipeline does not generate.
+    This was one full run, on the owner's own computer (Windows, Zen 5, Python 3.14.7); other processors not yet re-run.
+  - What did not change: `data/` and `manifest.json`. The published results, and the runs recorded in the README's tables
+    before this date, used 12.3.0. To build that original pinned set, check out `v1.0.0`.
+  - 13.0.0 fixes 43 security advisories, the ones GitHub had open against the 12.3.0 pin with 13.0.0 as the fixed version:
+    5 critical:
+    GHSA-332p-7hrc-92wf, GHSA-5x8w-8jj5-q52h, GHSA-8g5g-8vmr-9782, GHSA-v9pv-5gc8-w2m6, GHSA-w889-685w-c8fh;
+    24 high:
+    GHSA-22hg-r758-rrw9, GHSA-27h8-gf7j-v5hc, GHSA-3j72-p6qg-6xp7, GHSA-58r4-6rv3-gfh8, GHSA-5xm2-6676-qcp9,
+    GHSA-65qm-jvmh-6pqg, GHSA-78g4-xqwv-q3g8, GHSA-7mwm-ghpf-9vrm, GHSA-9v9v-9qvf-h2hj, GHSA-c6hw-5grf-ff96,
+    GHSA-cp9v-662q-vvx9, GHSA-f2g6-542v-9j58, GHSA-g4qv-2jxx-769h, GHSA-g7cr-3p24-7wf7, GHSA-g842-9rc4-69pw,
+    GHSA-gg2r-wvfm-q9rx, GHSA-j4m9-6w36-pw47, GHSA-jg86-v3jv-hrpm, GHSA-mrfp-p49p-3hf2, GHSA-p4wg-p73j-c528,
+    GHSA-pchr-8j38-3x4p, GHSA-q45j-58j2-45rg, GHSA-xcvg-w56q-r89m, GHSA-xvh5-g6gv-559v;
+    14 medium:
+    GHSA-24rc-8hj2-v98c, GHSA-254f-3936-288h, GHSA-4558-3h8r-v8xp, GHSA-462x-pgg6-55fp, GHSA-4rm8-3hmm-39fg,
+    GHSA-4rr5-89j8-mwwm, GHSA-654x-cwwv-5j9c, GHSA-74r2-7ff9-mjj2, GHSA-fc9g-5qg7-mf45, GHSA-p8hx-v2p6-rp84,
+    GHSA-rfgq-q3w2-pmv2, GHSA-vx6w-vv9f-6gvg, GHSA-wqgw-9xfh-qf2g, GHSA-xgh8-jp6q-p5x8.
+  - One stays open, with no fixed version listed by GitHub on 2026-12-24: GHSA-rr9w-vmjp-9cg9 (medium).
 
 ## [1.0.0] — 2026-07-19
 ### Added
