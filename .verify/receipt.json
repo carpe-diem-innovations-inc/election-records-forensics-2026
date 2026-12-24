@@ -4,23 +4,23 @@
   "visibility": "PUBLIC",
   "visibility_assumed": false,
   "visibility_source": "gh",
-  "head": "41b966276d0d26ca4636447c0e79642cf1b2caf1",
-  "content_id": "80a7ae7e8db047f3f7c0639e93c42b839670fa65b4cf6d24873c8bad2c85ea14",
-  "branch": "p5/reproduce-key",
-  "verified_at": "2026-10-20T16:48:57.0746870-04:00",
-  "ran_on": "windows-26100.9711",
+  "head": "c5ecc242f34ecab6ce0c7dc61151a17195cf463b",
+  "content_id": "4940e072550ba744e9cc2d339ac137587721d0ad8ef6a0a595bd3a8bca3b765b",
+  "branch": "pillow-13",
+  "verified_at": "2026-12-24T02:25:04.2949750-05:00",
+  "ran_on": "windows-26100.10253",
   "stages": {
     "works": {
       "status": "pass",
-      "proved_on": "windows-26100.9711",
-      "cmd": "python -m pytest tests/ -q && python scripts/trust_but_verify.py --fast",
+      "proved_on": "windows-26100.10253",
+      "cmd": "python -m pytest tests/ -q && python scripts/trust_but_verify.py --fast && python -c \"import re, importlib.metadata as m; p = dict(re.findall(r'(?m)^([\\w.-]+)==(\\S+)', open('requirements.txt').read())); bad = [k for k in p if m.version(k) != p[k]]; print('requirements.txt pins installed:', len(p) - len(bad), 'of', len(p), '- Pillow', m.version('Pillow')); raise SystemExit(bool(bad) or not p)\"",
       "exit": 0,
       "timed_out": false,
-      "evidence": "  PASS  data/metadata/duplicates.json             byte-identical\n  PASS  data/metadata/macos_xattrs.json           byte-identical\n  PASS  data/metadata/dsstore.json                byte-identical\n  PASS  data/metadata/pdf_metadata.json           byte-identical\n  PASS  data/metadata/redaction_leaks.json        byte-identical\n  PASS  data/metadata/revision_recovery.json      byte-identical\n  PASS  data/metadata/consolidated_findings.json  byte-identical\n  PASS  manifest.json published_files (26)        all hashes + sizes match\n  PASS  private-citizen OCR excluded              none present\n================================================================================\n\nFAST (OCR skipped): everything reproduces. Nullius in verba — and now you didn't have to."
+      "evidence": "  PASS  data/metadata/macos_xattrs.json           byte-identical\n  PASS  data/metadata/dsstore.json                byte-identical\n  PASS  data/metadata/pdf_metadata.json           byte-identical\n  PASS  data/metadata/redaction_leaks.json        byte-identical\n  PASS  data/metadata/revision_recovery.json      byte-identical\n  PASS  data/metadata/consolidated_findings.json  byte-identical\n  PASS  manifest.json published_files (26)        all hashes + sizes match\n  PASS  private-citizen OCR excluded              none present\n================================================================================\n\nFAST (OCR skipped): everything reproduces. Nullius in verba — and now you didn't have to.\nrequirements.txt pins installed: 9 of 9 - Pillow 13.0.0"
     },
     "safe": {
       "status": "pass",
-      "proved_on": "windows-26100.9711",
+      "proved_on": "windows-26100.10253",
       "checks": [
         {
           "name": "no_secrets",
@@ -38,7 +38,7 @@
           "commits_read": 23,
           "tags_read": 1,
           "range": "HEAD --branches --tags --not --remotes=origin",
-          "origin_refs": 3,
+          "origin_refs": 4,
           "exempt": [],
           "marker_suppressed": 0
         },
@@ -79,8 +79,8 @@
     "elsewhere": {
       "status": "pending",
       "proved_on": null,
-      "reason": "no CI run recorded for 41b966276d0d26ca4636447c0e79642cf1b2caf1",
-      "sha": "41b966276d0d26ca4636447c0e79642cf1b2caf1"
+      "reason": "no CI run recorded for c5ecc242f34ecab6ce0c7dc61151a17195cf463b",
+      "sha": "c5ecc242f34ecab6ce0c7dc61151a17195cf463b"
     }
   }
 }
