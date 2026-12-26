@@ -32,9 +32,10 @@ MANIFEST = os.path.join(ROOT, "manifest.json")
 METADATA_FILES = ["inventory.csv", "duplicates.json", "macos_xattrs.json", "dsstore.json",
                   "pdf_metadata.json", "redaction_leaks.json", "revision_recovery.json",
                   "consolidated_findings.json"]
-# names that must never appear in published OCR (private-citizen Michigan material)
-EXCLUDED_MARKERS = ["FBIMichigan", "Muskego", "RELEASE_MARKED", "Witness", "GBI_Strategies",
-                    "Voter_Fraud_Spreadsheet", "PIN_"]
+# names that must never appear in published OCR (private-citizen Michigan material);
+# covers every name in EXCLUDE in scrub_and_pack.py (a unit test checks this)
+EXCLUDED_MARKERS = ["FBIMichigan", "Muskego", "RELEASE_MARKED", "265_0000001", "0000001", "196_", "233_",
+                    "Voter_Fraud_Spreadsheet", "GBI_Strategies", "PIN_", "Witness"]
 
 def sha256(path):
     h = hashlib.sha256()

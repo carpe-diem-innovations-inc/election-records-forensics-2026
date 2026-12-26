@@ -50,7 +50,7 @@ def test_parse_appledouble_rejects_garbage():
 def test_pdf_dates_formats():
     assert pdff.pdf_dates("D:20260714140059-04'00'") == "2026-07-14T14:00:59-04'00'"
     assert pdff.pdf_dates(None) is None
-    assert pdff.pdf_dates("D:2026") == "2026-01-01T01:01:01"
+    assert pdff.pdf_dates("D:2026") == "2026-01-01T00:00:00"
 
 
 def test_xmp_prefixed_clark_notation():
@@ -75,6 +75,10 @@ def test_wanted_excludes_private_citizen_files():
     assert not scrub.wanted("Voter_Fraud_Spreadsheet - RELEASE_MARKED.pdf.ocr.txt")
     assert scrub.wanted("NICM_ChinaStepsToInfluenceElection_16OCT2020_DECLASS_REDACTED.pdf.ocr.txt")
     assert scrub.wanted("CIA_Note_-_Venezuela_Machines_Intel_Memo_29JUNE2026_DECLASS_REDACTED.pdf.ocr.txt")
+
+
+def test_final_check_knows_every_excluded_name():
+    assert set(scrub.EXCLUDE) <= set(tbv.EXCLUDED_MARKERS)
 
 
 def test_scrub_log_is_json_serializable():

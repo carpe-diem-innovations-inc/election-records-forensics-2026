@@ -15,6 +15,12 @@ xattrs = load("macos_xattrs.json")
 pdfmeta = load("pdf_metadata.json")
 leaks = load("redaction_leaks.json")
 
+# A PDF that could not be read is not a PDF without findings: stop instead of counting it as clean.
+unread = sorted({r["relpath"] for r in leaks if "error" in r} |
+                {r["relpath"] for r in pdfmeta if {"pikepdf_error", "raw_error", "fitz_error"} & r.keys()})
+if unread:
+    sys.exit("could not be read, no roll-up written: " + "; ".join(unread))
+
 out = {}
 
 # counts
