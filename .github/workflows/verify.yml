@@ -2,8 +2,9 @@ name: verify
 
 # Continuous reproducibility: re-derive the entire published dataset from the
 # official source archives and fail if anything stops matching. The weekly run
-# doubles as a canary — if the files at whitehouse.gov are silently modified or
-# removed, the SHA-256 anchor check fails publicly.
+# doubles as a canary: it downloads the four archives again, and if the files at
+# whitehouse.gov were modified or removed, the SHA-256 anchor check fails
+# publicly. Push runs reuse a cached copy, so they do not see such a change.
 on:
   push:
   workflow_dispatch:
@@ -33,7 +34,10 @@ jobs:
       - name: Unit tests
         run: pytest tests/ -q
 
+      # Not on scheduled or manual runs: a cached copy with the right hash is never
+      # downloaded again, so those runs must start without one to check the source.
       - name: Cache source archives (keyed to their SHA-256 anchors)
+        if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
         uses: actions/cache@v6
         with:
           path: corpus
