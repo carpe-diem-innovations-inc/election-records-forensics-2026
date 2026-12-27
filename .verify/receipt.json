@@ -4,10 +4,10 @@
   "visibility": "PUBLIC",
   "visibility_assumed": false,
   "visibility_source": "gh",
-  "head": "c5ecc242f34ecab6ce0c7dc61151a17195cf463b",
-  "content_id": "4940e072550ba744e9cc2d339ac137587721d0ad8ef6a0a595bd3a8bca3b765b",
-  "branch": "pillow-13",
-  "verified_at": "2026-12-24T02:25:04.2949750-05:00",
+  "head": "69ff4310176b985a92ad43dbbd2d7ee2ff7a4b35",
+  "content_id": "9731c66f7632a0055d09951bc1a076f98bab657fce8ce12e297c2c12d963071a",
+  "branch": "claims-and-canary",
+  "verified_at": "2026-12-27T12:26:42.2637670-05:00",
   "ran_on": "windows-26100.10253",
   "stages": {
     "works": {
@@ -16,7 +16,7 @@
       "cmd": "python -m pytest tests/ -q && python scripts/trust_but_verify.py --fast && python -c \"import re, importlib.metadata as m; p = dict(re.findall(r'(?m)^([\\w.-]+)==(\\S+)', open('requirements.txt').read())); bad = [k for k in p if m.version(k) != p[k]]; print('requirements.txt pins installed:', len(p) - len(bad), 'of', len(p), '- Pillow', m.version('Pillow')); raise SystemExit(bool(bad) or not p)\"",
       "exit": 0,
       "timed_out": false,
-      "evidence": "  PASS  data/metadata/macos_xattrs.json           byte-identical\n  PASS  data/metadata/dsstore.json                byte-identical\n  PASS  data/metadata/pdf_metadata.json           byte-identical\n  PASS  data/metadata/redaction_leaks.json        byte-identical\n  PASS  data/metadata/revision_recovery.json      byte-identical\n  PASS  data/metadata/consolidated_findings.json  byte-identical\n  PASS  manifest.json published_files (26)        all hashes + sizes match\n  PASS  private-citizen OCR excluded              none present\n================================================================================\n\nFAST (OCR skipped): everything reproduces. Nullius in verba — and now you didn't have to.\nrequirements.txt pins installed: 9 of 9 - Pillow 13.0.0"
+      "evidence": "  PASS  data/metadata/dsstore.json                byte-identical\n  PASS  data/metadata/pdf_metadata.json           byte-identical\n  PASS  data/metadata/redaction_leaks.json        byte-identical\n  PASS  data/metadata/revision_recovery.json      byte-identical\n  PASS  data/metadata/consolidated_findings.json  byte-identical\n  PASS  checks/image_layers.json                  byte-identical\n  PASS  manifest.json published_files (26)        all hashes + sizes match\n  PASS  private-citizen OCR excluded              none present\n================================================================================\n\nFAST (OCR skipped): everything reproduces. Nullius in verba — and now you didn't have to.\nrequirements.txt pins installed: 9 of 9 - Pillow 13.0.0"
     },
     "safe": {
       "status": "pass",
@@ -35,10 +35,10 @@
             "state": "loaded"
           },
           "hit_count": 0,
-          "commits_read": 23,
+          "commits_read": 25,
           "tags_read": 1,
           "range": "HEAD --branches --tags --not --remotes=origin",
-          "origin_refs": 4,
+          "origin_refs": 5,
           "exempt": [],
           "marker_suppressed": 0
         },
@@ -79,8 +79,32 @@
     "elsewhere": {
       "status": "pending",
       "proved_on": null,
-      "reason": "no CI run recorded for c5ecc242f34ecab6ce0c7dc61151a17195cf463b",
-      "sha": "c5ecc242f34ecab6ce0c7dc61151a17195cf463b"
+      "reason": "no CI run recorded for 69ff4310176b985a92ad43dbbd2d7ee2ff7a4b35",
+      "sha": "69ff4310176b985a92ad43dbbd2d7ee2ff7a4b35"
+    }
+  },
+  "marks": {
+    "local_verify": {
+      "state": "present",
+      "commit": "69ff4310176b985a92ad43dbbd2d7ee2ff7a4b35",
+      "content_id": "9731c66f7632a0055d09951bc1a076f98bab657fce8ce12e297c2c12d963071a",
+      "verified_commit": "69ff4310176b985a92ad43dbbd2d7ee2ff7a4b35",
+      "ran_at": "2026-12-27T12:26:41.7640980-05:00",
+      "ran_on": "windows-26100.10253",
+      "works": "pass",
+      "safe": "pass",
+      "read": "this run and the execution ledger",
+      "why": ""
+    },
+    "github_run": {
+      "state": "absent",
+      "commit": "69ff4310176b985a92ad43dbbd2d7ee2ff7a4b35",
+      "workflow": "verify",
+      "kind": "unknown",
+      "run_id": 0,
+      "green_runs": 0,
+      "read": "GitHub: the runs of this commit, and the machine of each green one",
+      "why": "GitHub has no green 'verify' run for the head 69ff4310176b"
     }
   }
 }
