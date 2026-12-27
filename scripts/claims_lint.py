@@ -4,8 +4,10 @@ Two check classes, both assertion-style (exit 1 on any failure) so CI fails
 if the documents and the data ever disagree:
 
 1. Prose claims. Every load-bearing number in FINDINGS.md, README.md and
-   docs/dashboard.html is matched against the committed data it derives from
-   (data/metadata/consolidated_findings.json, manifest.json). The claim map
+   docs/dashboard.html, and the image-test figures in METHODOLOGY.md, are
+   matched against the committed data they derive from
+   (data/metadata/consolidated_findings.json, manifest.json,
+   checks/image_layers.json). The claim map
    is tests/claims_map.json: claim-id -> data accessor + the exact text
    patterns where the number appears. Edit the data without the prose (or
    the prose without the data) and this lint fails.
@@ -36,6 +38,7 @@ DATA_FILES = {
     "cf": os.path.join("data", "metadata", "consolidated_findings.json"),
     "manifest": "manifest.json",
     "pm": os.path.join("data", "metadata", "pdf_metadata.json"),
+    "layers": os.path.join("checks", "image_layers.json"),
 }
 
 # The archives were acquired and hash-anchored on this date; no internal

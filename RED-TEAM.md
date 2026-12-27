@@ -29,11 +29,11 @@ events, one per section," not "four ZIPs" — the container form is inferred.)
 **4. Three byte-identical duplicates (T1).** SHA-256 match. **HOLDS.**
 
 **5. Redaction integrity (T1).**
-Refutation: "technically sound" overclaims — we tested vector-box-over-text, multi-image overlays, and
-incremental-revision recovery, but **not** exhaustively (e.g., orphaned objects, embedded thumbnails, and
-burned-in raster text is unrecoverable *by definition* so "sound" there is untestable, not proven).
+Refutation: "technically sound" overclaims — we tested vector-box-over-text, black areas painted over page
+images, and incremental-revision recovery, but **not** exhaustively (e.g., orphaned objects, embedded
+thumbnails, and burned-in raster text is unrecoverable *by definition* so "sound" there is untestable, not proven).
 **TIGHTEN** → "No recoverable text was found beneath redactions via the standard vectors tested; scanned
-redactions appear flattened (burned-in), which we can confirm as single-image but not audit further."
+redactions are part of the page image, except in one document, where the image under the marks is blank."
 
 **6. "200M records" = a 2016 dataset (T1/T2).**
 Refutation: are we sure the WHTF statement's "200 million" is the *same* number as the memo's

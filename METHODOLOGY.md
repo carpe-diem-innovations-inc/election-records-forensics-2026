@@ -6,7 +6,7 @@ every acronym — where a term is domain-specific (e.g., *AppleDouble*, *ICA*, *
 given and you can search the rest.
 
 **Shortcut:** `python scripts/trust_but_verify.py` runs steps 0–6 end to end in a temporary workspace and
-compares every output against the published `data/` (add `--fast` to skip OCR). The steps below are the
+compares every output against the published `data/` and `checks/` (add `--fast` to skip OCR). The steps below are the
 same pipeline, unbundled so you can inspect each stage. The metadata outputs reproduce byte-identically
 across machines; OCR text can differ by a few characters between CPUs even with the pinned versions, so
 the verifier compares OCR with a whitespace-normalized similarity check (see LIMITATIONS). A weekly CI
@@ -52,17 +52,48 @@ either an *incremental update* or *linearization* / "Fast Web View").
 *What to look for:* stripped vs. retained metadata (who sanitized what), which authoring tools were used,
 and any documents that stand apart from the rest.
 
-## 4. Redaction integrity — `redaction.py` + `revision_recovery.py`
+## 4. Redaction integrity — `redaction.py` + `image_layers.py` + `revision_recovery.py`
 
-Two independent tests of whether "redacted" content is actually gone:
+Three independent tests of whether "redacted" content is actually gone:
 
 - `redaction.py` — finds dark filled rectangles and checks whether selectable text still sits *under*
-  them, and whether image redactions are separate overlays over a recoverable base image.
+  them.
+- `image_layers.py` finds black areas painted over a page image and measures whether the image still holds
+  anything there.
 - `revision_recovery.py` — for files with multiple `%%EOF` markers, tries to open the earlier revision
   (which, for a true incremental update, could contain pre-redaction content).
 
 *What to look for:* any recoverable text or prior revision. (In this corpus, essentially none — the
 redactions held under these vectors; the multiple `%%EOF`s were linearization, not recoverable revisions.)
+
+**The image test in detail.** Each page is drawn at 150 dpi. A black area is a connected dark area (darker
+than 40 on a scale from 0, black, to 255, white) that is at least about 8 by 6 points. It counts as covered
+where an image placed on the page is itself brighter than 90, so something painted later hides the image.
+The brightness of that image is then measured inside the area, 3 points in from the edge. The script and its
+output state the full rule and its limits.
+
+In this corpus (58 PDFs, 269 pages, 311 placed images) the "NICA Foreign Threats to 2020 US Election" of
+19 August 2020 has 37 such areas, on pages 2 to 8. It is filed twice, as identical files. The number depends
+on the rule: one that also takes smaller pieces counts more. The darkest pixel under any of them has the
+value 197, so there is no black writing. That value is the edge of a grey band under one mark on page 8; the
+other areas show plain paper or a plain background tint. The characters stored in or behind the black areas
+of this document are dashes, dots, block signs and a few single letters, no words. The only other covered
+area in the corpus is artwork in the page header of the CISA report, not a redaction.
+
+The result is `checks/image_layers.json`. It is not under `data/`, because a new file there would change
+`manifest.json` and break its July timestamp proof. `trust_but_verify.py` runs the test in both modes and
+compares the result as follows:
+
+| Compared | How |
+|---|---|
+| Counts, file names and hashes, pages, image numbers, characters, the rule and its limits | must be equal |
+| Covered areas and character groups | each needs exactly one partner; none may be missing or extra |
+| Brightness figures | within 2 of 255: decoding and resampling an image each round to a whole step |
+| Box edges | within 1 point: boxes are rounded to whole points, and a pixel is about half a point |
+
+Black writing under a mark moves the darkest pixel by tens of steps, so the tolerance cannot hide it. On
+2026-12-27 the file came out byte-identical on Windows and on Ubuntu 24.04, on one computer; other
+processors have not been tried.
 
 ## 5. OCR the scanned documents — `ocr.py`, `ocr_michigan_all.py`
 
@@ -105,7 +136,7 @@ tool versions, repeatability), as follows:
 | Phase | Practice here |
 |---|---|
 | Collection | Official source URLs, sizes, and download date recorded in `manifest.json`; acquisition over TLS |
-| Preservation | SHA-256 at intake; archives re-fetchable and hash-checked by `fetch_sources.py`; hashes of every published output in the manifest |
+| Preservation | SHA-256 at intake; archives re-fetchable and hash-checked by `fetch_sources.py`; hashes of every file under `data/` in the manifest |
 | Verification | Byte-identical re-derivation of every published output on an independent machine (`trust_but_verify.py`; weekly CI) |
 | Analysis | Findings separated by evidentiary tier; interpretation fenced with steelman + falsification tests; adversarial [RED-TEAM.md](RED-TEAM.md) pass |
 

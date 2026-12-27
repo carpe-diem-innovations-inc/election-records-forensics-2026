@@ -1,0 +1,2285 @@
+{
+  "test": "black areas painted over a page image, and what the image holds under them",
+  "script": "scripts/image_layers.py",
+  "rule": [
+    "Each page is drawn at 150 dpi in shades of grey, 0 = black and 255 = white.",
+    "A black area is a connected group of pixels darker than 40, wide and high enough that a block of 16 x 12 pixels (about 8 x 6 points) fits. Large black letters and table bars count too, not only redactions.",
+    "A covered area is a part of a black area where an image placed on the page is itself brighter than 90, so something painted later hides the image. Dark strokes narrower than 9 pixels inside it are kept as part of it. A block of 12 x 8 pixels must fit in it and it must hold at least 150 pixels.",
+    "brightness describes the covered image inside the area, 6 pixels (about 3 points) in from the edge, because image compression blurs the edge: darkest pixel, brightest pixel, and spread (standard deviation). Black writing under a mark gives a dark darkest pixel and a large spread. null means the area is too small to measure.",
+    "box is left, top, right, bottom in PDF points from the top left corner of the page. image is the image's position in the drawing order of the page, from 0.",
+    "characters_in_black_areas lists text whose centre lies inside a black area, one entry per area, font and colour, with at most the first 12 characters."
+  ],
+  "limits": [
+    "Marks that are not black are not seen.",
+    "Black areas smaller than about 8 x 6 points are not seen.",
+    "Where the image is dark under a mark, the area counts as part of the image, not as covered.",
+    "Image masks without colour of their own are skipped and counted.",
+    "The figures do not read the image. They show whether dark marks are present under the area.",
+    "The number of covered areas depends on this rule. A rule that takes smaller pieces counts more."
+  ],
+  "counts": {
+    "pdfs": 58,
+    "pages": 269,
+    "placed_images": 311,
+    "image_masks_skipped": 2,
+    "black_areas": 5238,
+    "covered_areas": 75,
+    "characters_in_black_areas": 174
+  },
+  "files_with_covered_areas": [
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/CISA Election Report - FINAL.pdf",
+      "sha256": "3c6db961603260a77dce4548b7e5a7f5a6fd2b964345ab4a46eb1d3c61485c22",
+      "covered_areas": 1,
+      "pages": [
+        1
+      ],
+      "not_measured": 0,
+      "darkest_pixel_under_any_area": 255
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "sha256": "6e22be494ee83716d2251e71c253ea6d78048694886b7006ce449a336aa9882b",
+      "covered_areas": 37,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "not_measured": 0,
+      "darkest_pixel_under_any_area": 197
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "sha256": "6e22be494ee83716d2251e71c253ea6d78048694886b7006ce449a336aa9882b",
+      "covered_areas": 37,
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "not_measured": 0,
+      "darkest_pixel_under_any_area": 197
+    }
+  ],
+  "covered_areas": [
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/CISA Election Report - FINAL.pdf",
+      "page": 1,
+      "image": 19,
+      "box": [
+        365,
+        104,
+        429,
+        137
+      ],
+      "brightness": {
+        "darkest": 255,
+        "brightest": 255,
+        "spread": 0.0
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 2,
+      "image": 0,
+      "box": [
+        99,
+        252,
+        128,
+        262
+      ],
+      "brightness": {
+        "darkest": 213,
+        "brightest": 242,
+        "spread": 6.3
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 2,
+      "image": 0,
+      "box": [
+        63,
+        376,
+        93,
+        384
+      ],
+      "brightness": {
+        "darkest": 214,
+        "brightest": 232,
+        "spread": 4.6
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 3,
+      "image": 0,
+      "box": [
+        90,
+        184,
+        193,
+        192
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 254,
+        "spread": 1.4
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 3,
+      "image": 0,
+      "box": [
+        537,
+        323,
+        553,
+        333
+      ],
+      "brightness": {
+        "darkest": 233,
+        "brightest": 255,
+        "spread": 5.7
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 3,
+      "image": 0,
+      "box": [
+        90,
+        516,
+        120,
+        524
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 252,
+        "spread": 2.2
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 3,
+      "image": 0,
+      "box": [
+        515,
+        544,
+        538,
+        553
+      ],
+      "brightness": {
+        "darkest": 239,
+        "brightest": 255,
+        "spread": 2.7
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 3,
+      "image": 0,
+      "box": [
+        90,
+        584,
+        189,
+        592
+      ],
+      "brightness": {
+        "darkest": 243,
+        "brightest": 254,
+        "spread": 0.9
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 4,
+      "image": 0,
+      "box": [
+        340,
+        88,
+        370,
+        96
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 255,
+        "spread": 2.0
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 4,
+      "image": 0,
+      "box": [
+        187,
+        311,
+        217,
+        320
+      ],
+      "brightness": {
+        "darkest": 242,
+        "brightest": 254,
+        "spread": 2.9
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 4,
+      "image": 0,
+      "box": [
+        54,
+        325,
+        83,
+        335
+      ],
+      "brightness": {
+        "darkest": 242,
+        "brightest": 254,
+        "spread": 2.8
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 4,
+      "image": 0,
+      "box": [
+        440,
+        337,
+        466,
+        347
+      ],
+      "brightness": {
+        "darkest": 243,
+        "brightest": 255,
+        "spread": 1.7
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 5,
+      "image": 0,
+      "box": [
+        90,
+        212,
+        120,
+        220
+      ],
+      "brightness": {
+        "darkest": 241,
+        "brightest": 253,
+        "spread": 3.0
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 5,
+      "image": 0,
+      "box": [
+        63,
+        294,
+        93,
+        302
+      ],
+      "brightness": {
+        "darkest": 221,
+        "brightest": 234,
+        "spread": 2.5
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 5,
+      "image": 0,
+      "box": [
+        63,
+        460,
+        93,
+        468
+      ],
+      "brightness": {
+        "darkest": 221,
+        "brightest": 234,
+        "spread": 2.1
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 5,
+      "image": 0,
+      "box": [
+        353,
+        492,
+        443,
+        499
+      ],
+      "brightness": {
+        "darkest": 246,
+        "brightest": 254,
+        "spread": 1.1
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 5,
+      "image": 0,
+      "box": [
+        63,
+        640,
+        93,
+        648
+      ],
+      "brightness": {
+        "darkest": 220,
+        "brightest": 233,
+        "spread": 2.3
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        90,
+        238,
+        228,
+        246
+      ],
+      "brightness": {
+        "darkest": 243,
+        "brightest": 254,
+        "spread": 1.6
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        340,
+        294,
+        397,
+        302
+      ],
+      "brightness": {
+        "darkest": 250,
+        "brightest": 254,
+        "spread": 0.4
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        63,
+        375,
+        93,
+        383
+      ],
+      "brightness": {
+        "darkest": 223,
+        "brightest": 235,
+        "spread": 3.3
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        340,
+        390,
+        370,
+        398
+      ],
+      "brightness": {
+        "darkest": 250,
+        "brightest": 254,
+        "spread": 0.8
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        99,
+        457,
+        129,
+        465
+      ],
+      "brightness": {
+        "darkest": 227,
+        "brightest": 235,
+        "spread": 1.5
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        317,
+        542,
+        347,
+        550
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 254,
+        "spread": 2.0
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        99,
+        567,
+        129,
+        575
+      ],
+      "brightness": {
+        "darkest": 227,
+        "brightest": 235,
+        "spread": 3.1
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        99,
+        664,
+        125,
+        673
+      ],
+      "brightness": {
+        "darkest": 224,
+        "brightest": 247,
+        "spread": 6.2
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        90,
+        170,
+        120,
+        178
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 255,
+        "spread": 2.5
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        353,
+        240,
+        364,
+        248
+      ],
+      "brightness": {
+        "darkest": 251,
+        "brightest": 252,
+        "spread": 0.3
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        364,
+        240,
+        375,
+        248
+      ],
+      "brightness": {
+        "darkest": 252,
+        "brightest": 252,
+        "spread": 0.0
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        376,
+        240,
+        387,
+        248
+      ],
+      "brightness": {
+        "darkest": 252,
+        "brightest": 252,
+        "spread": 0.0
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        387,
+        240,
+        398,
+        248
+      ],
+      "brightness": {
+        "darkest": 252,
+        "brightest": 252,
+        "spread": 0.0
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        399,
+        240,
+        480,
+        248
+      ],
+      "brightness": {
+        "darkest": 243,
+        "brightest": 252,
+        "spread": 1.3
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        54,
+        350,
+        84,
+        358
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 255,
+        "spread": 2.8
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        90,
+        474,
+        120,
+        482
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 252,
+        "spread": 2.5
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 8,
+      "image": 0,
+      "box": [
+        52,
+        86,
+        96,
+        99
+      ],
+      "brightness": {
+        "darkest": 239,
+        "brightest": 255,
+        "spread": 2.4
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 8,
+      "image": 0,
+      "box": [
+        53,
+        106,
+        89,
+        118
+      ],
+      "brightness": {
+        "darkest": 227,
+        "brightest": 255,
+        "spread": 5.6
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 8,
+      "image": 0,
+      "box": [
+        245,
+        168,
+        370,
+        181
+      ],
+      "brightness": {
+        "darkest": 197,
+        "brightest": 255,
+        "spread": 16.5
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 8,
+      "image": 0,
+      "box": [
+        53,
+        568,
+        560,
+        610
+      ],
+      "brightness": {
+        "darkest": 254,
+        "brightest": 254,
+        "spread": 0.0
+      }
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 8,
+      "image": 0,
+      "box": [
+        53,
+        612,
+        269,
+        622
+      ],
+      "brightness": {
+        "darkest": 249,
+        "brightest": 255,
+        "spread": 0.2
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 2,
+      "image": 0,
+      "box": [
+        99,
+        252,
+        128,
+        262
+      ],
+      "brightness": {
+        "darkest": 213,
+        "brightest": 242,
+        "spread": 6.3
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 2,
+      "image": 0,
+      "box": [
+        63,
+        376,
+        93,
+        384
+      ],
+      "brightness": {
+        "darkest": 214,
+        "brightest": 232,
+        "spread": 4.6
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 3,
+      "image": 0,
+      "box": [
+        90,
+        184,
+        193,
+        192
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 254,
+        "spread": 1.4
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 3,
+      "image": 0,
+      "box": [
+        537,
+        323,
+        553,
+        333
+      ],
+      "brightness": {
+        "darkest": 233,
+        "brightest": 255,
+        "spread": 5.7
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 3,
+      "image": 0,
+      "box": [
+        90,
+        516,
+        120,
+        524
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 252,
+        "spread": 2.2
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 3,
+      "image": 0,
+      "box": [
+        515,
+        544,
+        538,
+        553
+      ],
+      "brightness": {
+        "darkest": 239,
+        "brightest": 255,
+        "spread": 2.7
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 3,
+      "image": 0,
+      "box": [
+        90,
+        584,
+        189,
+        592
+      ],
+      "brightness": {
+        "darkest": 243,
+        "brightest": 254,
+        "spread": 0.9
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 4,
+      "image": 0,
+      "box": [
+        340,
+        88,
+        370,
+        96
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 255,
+        "spread": 2.0
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 4,
+      "image": 0,
+      "box": [
+        187,
+        311,
+        217,
+        320
+      ],
+      "brightness": {
+        "darkest": 242,
+        "brightest": 254,
+        "spread": 2.9
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 4,
+      "image": 0,
+      "box": [
+        54,
+        325,
+        83,
+        335
+      ],
+      "brightness": {
+        "darkest": 242,
+        "brightest": 254,
+        "spread": 2.8
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 4,
+      "image": 0,
+      "box": [
+        440,
+        337,
+        466,
+        347
+      ],
+      "brightness": {
+        "darkest": 243,
+        "brightest": 255,
+        "spread": 1.7
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 5,
+      "image": 0,
+      "box": [
+        90,
+        212,
+        120,
+        220
+      ],
+      "brightness": {
+        "darkest": 241,
+        "brightest": 253,
+        "spread": 3.0
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 5,
+      "image": 0,
+      "box": [
+        63,
+        294,
+        93,
+        302
+      ],
+      "brightness": {
+        "darkest": 221,
+        "brightest": 234,
+        "spread": 2.5
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 5,
+      "image": 0,
+      "box": [
+        63,
+        460,
+        93,
+        468
+      ],
+      "brightness": {
+        "darkest": 221,
+        "brightest": 234,
+        "spread": 2.1
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 5,
+      "image": 0,
+      "box": [
+        353,
+        492,
+        443,
+        499
+      ],
+      "brightness": {
+        "darkest": 246,
+        "brightest": 254,
+        "spread": 1.1
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 5,
+      "image": 0,
+      "box": [
+        63,
+        640,
+        93,
+        648
+      ],
+      "brightness": {
+        "darkest": 220,
+        "brightest": 233,
+        "spread": 2.3
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        90,
+        238,
+        228,
+        246
+      ],
+      "brightness": {
+        "darkest": 243,
+        "brightest": 254,
+        "spread": 1.6
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        340,
+        294,
+        397,
+        302
+      ],
+      "brightness": {
+        "darkest": 250,
+        "brightest": 254,
+        "spread": 0.4
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        63,
+        375,
+        93,
+        383
+      ],
+      "brightness": {
+        "darkest": 223,
+        "brightest": 235,
+        "spread": 3.3
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        340,
+        390,
+        370,
+        398
+      ],
+      "brightness": {
+        "darkest": 250,
+        "brightest": 254,
+        "spread": 0.8
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        99,
+        457,
+        129,
+        465
+      ],
+      "brightness": {
+        "darkest": 227,
+        "brightest": 235,
+        "spread": 1.5
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        317,
+        542,
+        347,
+        550
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 254,
+        "spread": 2.0
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        99,
+        567,
+        129,
+        575
+      ],
+      "brightness": {
+        "darkest": 227,
+        "brightest": 235,
+        "spread": 3.1
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "image": 0,
+      "box": [
+        99,
+        664,
+        125,
+        673
+      ],
+      "brightness": {
+        "darkest": 224,
+        "brightest": 247,
+        "spread": 6.2
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        90,
+        170,
+        120,
+        178
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 255,
+        "spread": 2.5
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        353,
+        240,
+        364,
+        248
+      ],
+      "brightness": {
+        "darkest": 251,
+        "brightest": 252,
+        "spread": 0.3
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        364,
+        240,
+        375,
+        248
+      ],
+      "brightness": {
+        "darkest": 252,
+        "brightest": 252,
+        "spread": 0.0
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        376,
+        240,
+        387,
+        248
+      ],
+      "brightness": {
+        "darkest": 252,
+        "brightest": 252,
+        "spread": 0.0
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        387,
+        240,
+        398,
+        248
+      ],
+      "brightness": {
+        "darkest": 252,
+        "brightest": 252,
+        "spread": 0.0
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        399,
+        240,
+        480,
+        248
+      ],
+      "brightness": {
+        "darkest": 243,
+        "brightest": 252,
+        "spread": 1.3
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        54,
+        350,
+        84,
+        358
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 255,
+        "spread": 2.8
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "image": 0,
+      "box": [
+        90,
+        474,
+        120,
+        482
+      ],
+      "brightness": {
+        "darkest": 244,
+        "brightest": 252,
+        "spread": 2.5
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 8,
+      "image": 0,
+      "box": [
+        52,
+        86,
+        96,
+        99
+      ],
+      "brightness": {
+        "darkest": 239,
+        "brightest": 255,
+        "spread": 2.4
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 8,
+      "image": 0,
+      "box": [
+        53,
+        106,
+        89,
+        118
+      ],
+      "brightness": {
+        "darkest": 227,
+        "brightest": 255,
+        "spread": 5.6
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 8,
+      "image": 0,
+      "box": [
+        245,
+        168,
+        370,
+        181
+      ],
+      "brightness": {
+        "darkest": 197,
+        "brightest": 255,
+        "spread": 16.5
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 8,
+      "image": 0,
+      "box": [
+        53,
+        568,
+        560,
+        610
+      ],
+      "brightness": {
+        "darkest": 254,
+        "brightest": 254,
+        "spread": 0.0
+      }
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 8,
+      "image": 0,
+      "box": [
+        53,
+        612,
+        269,
+        622
+      ],
+      "brightness": {
+        "darkest": 249,
+        "brightest": 255,
+        "spread": 0.2
+      }
+    }
+  ],
+  "characters_in_black_areas": [
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 1,
+      "box": [
+        54,
+        187,
+        102,
+        199
+      ],
+      "font": "Times-Roman",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 1,
+      "box": [
+        63,
+        258,
+        91,
+        266
+      ],
+      "font": "Times-Roman",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 1,
+      "box": [
+        99,
+        534,
+        128,
+        542
+      ],
+      "font": "Times-Roman",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 1,
+      "box": [
+        404,
+        571,
+        478,
+        581
+      ],
+      "font": "HiddenHorzOCR",
+      "colour": "000000",
+      "count": 6,
+      "characters": "\u25a0\u25a0\u25a0\u25a0\u25a0\u25a0"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 1,
+      "box": [
+        390,
+        655,
+        416,
+        665
+      ],
+      "font": "Times-Roman",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 1,
+      "box": [
+        539,
+        710,
+        550,
+        718
+      ],
+      "font": "Times-BoldItalic",
+      "colour": "000000",
+      "count": 3,
+      "characters": "III"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 2,
+      "box": [
+        63,
+        375,
+        92,
+        383
+      ],
+      "font": "*Cambria-14691",
+      "colour": "17141b",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 3,
+      "box": [
+        90,
+        184,
+        193,
+        192
+      ],
+      "font": "*Cambria-26131",
+      "colour": "060606",
+      "count": 9,
+      "characters": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 3,
+      "box": [
+        90,
+        516,
+        120,
+        523
+      ],
+      "font": "*Cambria-26131",
+      "colour": "201415",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 3,
+      "box": [
+        90,
+        584,
+        188,
+        591
+      ],
+      "font": "*Cambria-26131",
+      "colour": "060606",
+      "count": 9,
+      "characters": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 3,
+      "box": [
+        536,
+        323,
+        553,
+        332
+      ],
+      "font": "*Cambria-26131",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 3,
+      "box": [
+        514,
+        543,
+        537,
+        553
+      ],
+      "font": "*Times New Roman-BoldItalic-261",
+      "colour": "000000",
+      "count": 1,
+      "characters": "\u00ad"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 4,
+      "box": [
+        187,
+        310,
+        216,
+        320
+      ],
+      "font": "*Minion Pro-15396",
+      "colour": "131216",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 4,
+      "box": [
+        54,
+        324,
+        82,
+        334
+      ],
+      "font": "*Minion Pro-15396",
+      "colour": "131216",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 4,
+      "box": [
+        440,
+        336,
+        466,
+        346
+      ],
+      "font": "*Minion Pro-15396",
+      "colour": "131215",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 5,
+      "box": [
+        90,
+        212,
+        120,
+        219
+      ],
+      "font": "*Cambria-23732",
+      "colour": "0c0b0b",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 5,
+      "box": [
+        63,
+        294,
+        93,
+        301
+      ],
+      "font": "*Cambria-23732",
+      "colour": "211810",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 5,
+      "box": [
+        63,
+        460,
+        93,
+        468
+      ],
+      "font": "*Cambria-23732",
+      "colour": "1b100f",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 5,
+      "box": [
+        63,
+        640,
+        93,
+        648
+      ],
+      "font": "*Cambria-23732",
+      "colour": "1e1614",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 5,
+      "box": [
+        352,
+        491,
+        442,
+        499
+      ],
+      "font": "*Cambria-23732",
+      "colour": "040304",
+      "count": 8,
+      "characters": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "box": [
+        90,
+        238,
+        227,
+        245
+      ],
+      "font": "*Cambria-18738",
+      "colour": "000000",
+      "count": 12,
+      "characters": "\u2022-----------"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "box": [
+        63,
+        429,
+        209,
+        439
+      ],
+      "font": "*Times New Roman-18734",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "box": [
+        99,
+        539,
+        213,
+        549
+      ],
+      "font": "*Times New Roman-18734",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "box": [
+        339,
+        294,
+        396,
+        301
+      ],
+      "font": "*Cambria-18738",
+      "colour": "040408",
+      "count": 5,
+      "characters": "\u2022----"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "box": [
+        339,
+        390,
+        369,
+        397
+      ],
+      "font": "*Cambria-18738",
+      "colour": "1d1618",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 6,
+      "box": [
+        316,
+        541,
+        346,
+        549
+      ],
+      "font": "*Cambria-18738",
+      "colour": "171620",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        90,
+        169,
+        120,
+        177
+      ],
+      "font": "*Cambria-17610",
+      "colour": "1b161b",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        54,
+        350,
+        84,
+        358
+      ],
+      "font": "*Cambria-17610",
+      "colour": "282426",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        90,
+        474,
+        120,
+        481
+      ],
+      "font": "*Cambria-17610",
+      "colour": "191518",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        352,
+        240,
+        363,
+        247
+      ],
+      "font": "*Cambria-17610",
+      "colour": "040304",
+      "count": 1,
+      "characters": "\u00b7"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        364,
+        240,
+        375,
+        247
+      ],
+      "font": "*Cambria-17610",
+      "colour": "040304",
+      "count": 1,
+      "characters": "\u00b7"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        375,
+        240,
+        386,
+        247
+      ],
+      "font": "*Cambria-17610",
+      "colour": "040304",
+      "count": 1,
+      "characters": "\u00b7"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        387,
+        240,
+        398,
+        247
+      ],
+      "font": "*Cambria-17610",
+      "colour": "040304",
+      "count": 1,
+      "characters": "\u00b7"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        398,
+        240,
+        480,
+        247
+      ],
+      "font": "*Cambria-17610",
+      "colour": "040304",
+      "count": 7,
+      "characters": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7-"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 8,
+      "box": [
+        52,
+        85,
+        96,
+        99
+      ],
+      "font": "*Times New Roman-Bold-22880",
+      "colour": "121212",
+      "count": 1,
+      "characters": "I"
+    },
+    {
+      "file": "1. Vulnerabilities in Electronic Voting and Ballot-Counting Systems/NICA_ Foreign Threats to 2020 US election_19AUG2020 - DECLASS_REDACTED.pdf",
+      "page": 8,
+      "box": [
+        52,
+        106,
+        88,
+        117
+      ],
+      "font": "*Cambria-22884",
+      "colour": "010101",
+      "count": 1,
+      "characters": "\u0177"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 1,
+      "box": [
+        54,
+        187,
+        102,
+        199
+      ],
+      "font": "Times-Roman",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 1,
+      "box": [
+        63,
+        258,
+        91,
+        266
+      ],
+      "font": "Times-Roman",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 1,
+      "box": [
+        99,
+        534,
+        128,
+        542
+      ],
+      "font": "Times-Roman",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 1,
+      "box": [
+        404,
+        571,
+        478,
+        581
+      ],
+      "font": "HiddenHorzOCR",
+      "colour": "000000",
+      "count": 6,
+      "characters": "\u25a0\u25a0\u25a0\u25a0\u25a0\u25a0"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 1,
+      "box": [
+        390,
+        655,
+        416,
+        665
+      ],
+      "font": "Times-Roman",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 1,
+      "box": [
+        539,
+        710,
+        550,
+        718
+      ],
+      "font": "Times-BoldItalic",
+      "colour": "000000",
+      "count": 3,
+      "characters": "III"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 2,
+      "box": [
+        63,
+        375,
+        92,
+        383
+      ],
+      "font": "*Cambria-14691",
+      "colour": "17141b",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 3,
+      "box": [
+        90,
+        184,
+        193,
+        192
+      ],
+      "font": "*Cambria-26131",
+      "colour": "060606",
+      "count": 9,
+      "characters": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 3,
+      "box": [
+        90,
+        516,
+        120,
+        523
+      ],
+      "font": "*Cambria-26131",
+      "colour": "201415",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 3,
+      "box": [
+        90,
+        584,
+        188,
+        591
+      ],
+      "font": "*Cambria-26131",
+      "colour": "060606",
+      "count": 9,
+      "characters": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 3,
+      "box": [
+        536,
+        323,
+        553,
+        332
+      ],
+      "font": "*Cambria-26131",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 3,
+      "box": [
+        514,
+        543,
+        537,
+        553
+      ],
+      "font": "*Times New Roman-BoldItalic-261",
+      "colour": "000000",
+      "count": 1,
+      "characters": "\u00ad"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 4,
+      "box": [
+        187,
+        310,
+        216,
+        320
+      ],
+      "font": "*Minion Pro-15396",
+      "colour": "131216",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 4,
+      "box": [
+        54,
+        324,
+        82,
+        334
+      ],
+      "font": "*Minion Pro-15396",
+      "colour": "131216",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 4,
+      "box": [
+        440,
+        336,
+        466,
+        346
+      ],
+      "font": "*Minion Pro-15396",
+      "colour": "131215",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 5,
+      "box": [
+        90,
+        212,
+        120,
+        219
+      ],
+      "font": "*Cambria-23732",
+      "colour": "0c0b0b",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 5,
+      "box": [
+        63,
+        294,
+        93,
+        301
+      ],
+      "font": "*Cambria-23732",
+      "colour": "211810",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 5,
+      "box": [
+        63,
+        460,
+        93,
+        468
+      ],
+      "font": "*Cambria-23732",
+      "colour": "1b100f",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 5,
+      "box": [
+        63,
+        640,
+        93,
+        648
+      ],
+      "font": "*Cambria-23732",
+      "colour": "1e1614",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 5,
+      "box": [
+        352,
+        491,
+        442,
+        499
+      ],
+      "font": "*Cambria-23732",
+      "colour": "040304",
+      "count": 8,
+      "characters": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "box": [
+        90,
+        238,
+        227,
+        245
+      ],
+      "font": "*Cambria-18738",
+      "colour": "000000",
+      "count": 12,
+      "characters": "\u2022-----------"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "box": [
+        63,
+        429,
+        209,
+        439
+      ],
+      "font": "*Times New Roman-18734",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "box": [
+        99,
+        539,
+        213,
+        549
+      ],
+      "font": "*Times New Roman-18734",
+      "colour": "000000",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "box": [
+        339,
+        294,
+        396,
+        301
+      ],
+      "font": "*Cambria-18738",
+      "colour": "040408",
+      "count": 5,
+      "characters": "\u2022----"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "box": [
+        339,
+        390,
+        369,
+        397
+      ],
+      "font": "*Cambria-18738",
+      "colour": "1d1618",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 6,
+      "box": [
+        316,
+        541,
+        346,
+        549
+      ],
+      "font": "*Cambria-18738",
+      "colour": "171620",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        90,
+        169,
+        120,
+        177
+      ],
+      "font": "*Cambria-17610",
+      "colour": "1b161b",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        54,
+        350,
+        84,
+        358
+      ],
+      "font": "*Cambria-17610",
+      "colour": "282426",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        90,
+        474,
+        120,
+        481
+      ],
+      "font": "*Cambria-17610",
+      "colour": "191518",
+      "count": 1,
+      "characters": "-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        352,
+        240,
+        363,
+        247
+      ],
+      "font": "*Cambria-17610",
+      "colour": "040304",
+      "count": 1,
+      "characters": "\u00b7"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        364,
+        240,
+        375,
+        247
+      ],
+      "font": "*Cambria-17610",
+      "colour": "040304",
+      "count": 1,
+      "characters": "\u00b7"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        375,
+        240,
+        386,
+        247
+      ],
+      "font": "*Cambria-17610",
+      "colour": "040304",
+      "count": 1,
+      "characters": "\u00b7"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        387,
+        240,
+        398,
+        247
+      ],
+      "font": "*Cambria-17610",
+      "colour": "040304",
+      "count": 1,
+      "characters": "\u00b7"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 7,
+      "box": [
+        398,
+        240,
+        480,
+        247
+      ],
+      "font": "*Cambria-17610",
+      "colour": "040304",
+      "count": 7,
+      "characters": "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7-"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 8,
+      "box": [
+        52,
+        85,
+        96,
+        99
+      ],
+      "font": "*Times New Roman-Bold-22880",
+      "colour": "121212",
+      "count": 1,
+      "characters": "I"
+    },
+    {
+      "file": "2. China\u2019s Acquisition and Exploitation of American Voter Data/NICA Foreign Threats To 2020 US Election_19AUG2020 DECLASS_REDACTED.pdf",
+      "page": 8,
+      "box": [
+        52,
+        106,
+        88,
+        117
+      ],
+      "font": "*Cambria-22884",
+      "colour": "010101",
+      "count": 1,
+      "characters": "\u0177"
+    }
+  ]
+}

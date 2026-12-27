@@ -16,7 +16,7 @@ below.
 
 ## Tier 1 — Reproducible facts
 
-> *Re-derivability note:* T1.1–T1.4 are checkable against the committed `data/metadata/` alone. T1.5
+> *Re-derivability note:* T1.1–T1.4 are checkable against the committed `data/metadata/` and `checks/`. T1.5
 > quotes the committed OCR in `data/ocr_intelligence/` (verify quotes against the page images — OCR can
 > drop small print). T1.6 quotes Michigan documents whose OCR is deliberately **not** committed; re-derive
 > it from the source archives with `scripts/ocr_michigan_all.py` (see `data/README.md`).
@@ -53,11 +53,12 @@ assembly.
 
 **T1.4 — Redactions held under the vectors tested.**
 No meaningful text was recoverable beneath redaction marks (the only extractable item corpus-wide was the
-form label "Dated:"). Born-digital text was genuinely removed; scanned redactions are single flattened
-images. The multiple `%%EOF` markers were **linearization** ("Fast Web View"), not recoverable prior
-revisions. *Scope:* this tests the standard recovery vectors (text under marks, un-flattened image layers,
-incremental-revision recovery); burned-in raster redaction is unrecoverable by definition and is confirmed
-single-image, not audited further.
+form label "Dated:"). Born-digital text was genuinely removed; scanned redactions are part of the page
+image, except in one document (the 19 August 2020 NICA, filed twice), where several dozen black areas are
+separate objects over the page image; the image under them is blank (`checks/image_layers.json`). The
+multiple `%%EOF` markers were **linearization** ("Fast Web View"), not recoverable prior revisions.
+*Scope:* this tests text under marks, black areas painted over page images (58 PDFs, 269 pages), and
+incremental-revision recovery; redaction that is part of the page image is not audited further.
 
 **T1.5 — What the intelligence memos say (from OCR of the scanned documents).**
 Every substantive memo describes **collection of voter-registration/PII data** and **social-media influence

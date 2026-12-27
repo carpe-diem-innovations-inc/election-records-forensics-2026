@@ -11,9 +11,9 @@ Read this before citing anything here.
   Verify any quote against the source image before relying on it. Proper names in the intelligence memos are
   OCR-read and should be confirmed against the official record.
 - **Redaction conclusions are scoped.** "Redactions held" means *no recoverable content under the standard
-  vectors tested* (selectable text under marks, un-flattened image layers, incremental-revision recovery).
-  Burned-in raster redaction is unrecoverable by definition; we confirm it is single-image but do not audit
-  beyond that.
+  vectors tested* (selectable text under marks, black areas painted over page images, incremental-revision
+  recovery). Redaction that is part of the page image is not audited further. The image test does not see
+  marks that are not black, or very small ones.
 - **Tier 2 depends on third parties.** Fact-check verdicts rest on cited external reporting, court records,
   and research organizations current as of July 2026. If those sources are wrong or updated, revisit.
 - **Zip entry names are decoded as UTF-8.** Some entries in the official archives lack the zip UTF-8 flag;

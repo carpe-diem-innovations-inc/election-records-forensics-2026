@@ -21,10 +21,12 @@
 - /FINDINGS.md — tiered findings (read the tier before the claim), with full Sources list
 - /LIMITATIONS.md — error sources and scope
 - /RED-TEAM.md — adversarial review of every finding
-- /manifest.json — source archive URLs + SHA-256, and hashes of every published file
-- /scripts/trust_but_verify.py — one command: fetch, re-run the whole pipeline, compare to data/
+- /manifest.json — source archive URLs + SHA-256, and hashes of every file under data/
+- /scripts/trust_but_verify.py — one command: fetch, re-run the whole pipeline, compare to data/ and checks/
 - /data/metadata/ — forensic outputs incl. dsstore.json (no personal data)
 - /data/ocr_intelligence/ — scrubbed OCR of intelligence memos
+- /checks/image_layers.json: image-layer test (scripts/image_layers.py), black areas painted over page images
+  and what the image holds under them; outside the manifest, see /checks/README.md
 - /scripts/ — the full method
 - /docs/ — visual dashboard + machine-readable metadata
 

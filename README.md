@@ -52,12 +52,12 @@ adversarial **[RED-TEAM.md](RED-TEAM.md)**.
 
 ```bash
 pip install -r requirements.txt
-python scripts/trust_but_verify.py       # fetch → hash-check → re-run pipeline → compare to data/
+python scripts/trust_but_verify.py       # fetch → hash-check → re-run pipeline → compare to data/ and checks/
 ```
 
 It downloads the official archives, verifies their SHA-256 against `manifest.json`, re-runs the entire
-analysis in a temporary workspace, and compares every output against the published `data/` — then prints
-a PASS/FAIL table. `--fast` skips OCR (~2 min instead of ~15). A weekly CI run does the same thing in
+analysis in a temporary workspace, and compares every output against the published `data/` and `checks/` — then
+prints a PASS/FAIL table. `--fast` skips OCR (~2 min instead of ~15). A weekly CI run does the same thing in
 public, so this repo also acts as a **canary**: if the official source files are ever modified or removed,
 the badge above goes red.
 
@@ -150,7 +150,7 @@ Attestation block hash: 000000000000000000022958df14a8b588a2fb9745ce4e11e1d376ff
 Success! Bitcoin block 958631 attests existence as of 2026-07-18
 ```
 
-So `manifest.json` — and through it the SHA-256 of every published file — provably existed in
+So `manifest.json` — and through it the SHA-256 of every file under `data/` — provably existed in
 its current form before that block was mined. **You do not have to take our word for the
 timestamp, and you do not have to trust a calendar server either:** `ots verify manifest.json.ots`
 against your own node reaches the same block independently.
@@ -179,14 +179,16 @@ python scripts/inventory.py              # inventory + hashes + duplicate detect
 python scripts/macos_forensics.py        # decode AppleDouble / quarantine timeline + .DS_Store
 python scripts/pdf_forensics.py          # /Info + XMP, software fingerprint, revisions
 python scripts/redaction.py              # redaction-integrity test
+python scripts/image_layers.py           # black areas painted over page images
 python scripts/revision_recovery.py      # incremental-revision recovery test
 # OCR (optional, heavier): scripts/ocr.py, scripts/ocr_michigan_all.py
 python scripts/consolidate.py            # roll up
 python scripts/correlation.py            # named-states correlation
 ```
 
-The `manifest.json` lists every official source archive with its URL and SHA-256, and every published
-file with its hash. If your re-download hash-matches the manifest, you are analyzing the exact same bytes.
+The `manifest.json` lists every official source archive with its URL and SHA-256, and every
+file under `data/` with its hash. If your re-download hash-matches the manifest, you are analyzing the
+exact same bytes.
 
 The source archives are also **archived independently of this project**: the `external_archives` block in
 `manifest.json` records Internet Archive captures of all four ZIPs (plus the landing page), and the raw
@@ -207,6 +209,8 @@ is the capability; this release is the worked example. Fork it.
 - `data/metadata/` — inventory, SHA-256s, decoded macOS attributes, PDF metadata, redaction/revision
   results (no personal data).
 - `data/ocr_intelligence/` — OCR text of the intelligence memos (China/Venezuela/IC-process), scrubbed.
+- `checks/`: results of tests added after the July manifest, which does not list them (see
+  [checks/README.md](checks/README.md)).
 - `docs/dashboard.html` — a visual summary.
 - `scripts/` — the full method.
 
