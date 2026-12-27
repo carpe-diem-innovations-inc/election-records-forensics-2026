@@ -10,7 +10,7 @@ What it does, end to end:
      similarity threshold for OCR text (ONNX inference is not bit-for-bit across CPUs),
      and the image-layer result against checks/image_layers.json: everything exact except
      brightness figures and box edges, which have a small tolerance (see LAYER_GREY_TOL);
-  4. re-checks the manifest hash of every published file;
+  4. re-checks the manifest hash of every file under data/;
   5. confirms the excluded private-citizen material is, in fact, absent.
 
 Exit code 0 = everything reproduces. Anything else = investigate before trusting.

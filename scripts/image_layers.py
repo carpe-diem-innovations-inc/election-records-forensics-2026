@@ -41,13 +41,15 @@ RULE = [
     "box is left, top, right, bottom in PDF points from the top left corner of the page. image is the "
     "image's position in the drawing order of the page, from 0.",
     "characters_in_black_areas lists text whose centre lies inside a black area, one entry per area, font "
-    "and colour, with at most the first 12 characters.",
+    "and colour, with all its characters.",
 ]
 LIMITS = [
     "Marks that are not black are not seen.",
     "Black areas smaller than about 8 x 6 points are not seen.",
     "Where the image is dark under a mark, the area counts as part of the image, not as covered.",
     "Image masks without colour of their own are skipped and counted.",
+    "Images are measured after resampling to 150 dpi, not at their own resolution.",
+    "Images are laid out by their bounding box, as upright, unclipped and opaque.",
     "The figures do not read the image. They show whether dark marks are present under the area.",
     "The number of covered areas depends on this rule. A rule that takes smaller pieces counts more.",
 ]
@@ -149,7 +151,7 @@ out = {
     "covered_areas": covered,
     "characters_in_black_areas": [
         {"file": rel, "page": pno, "box": list(box), "font": font, "colour": colour,
-         "count": len(cs), "characters": "".join(cs)[:12]}
+         "count": len(cs), "characters": "".join(cs)}
         for (rel, pno, box, font, colour), cs in groups.items()],
 }
 with open(os.path.join(DATA, "image_layers.json"), "w", encoding="utf-8", newline="\n") as f:

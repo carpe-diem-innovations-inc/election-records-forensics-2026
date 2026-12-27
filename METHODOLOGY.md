@@ -72,13 +72,14 @@ where an image placed on the page is itself brighter than 90, so something paint
 The brightness of that image is then measured inside the area, 3 points in from the edge. The script and its
 output state the full rule and its limits.
 
-In this corpus (58 PDFs, 269 pages, 311 placed images) the "NICA Foreign Threats to 2020 US Election" of
-19 August 2020 has 37 such areas, on pages 2 to 8. It is filed twice, as identical files. The number depends
-on the rule: one that also takes smaller pieces counts more. The darkest pixel under any of them has the
-value 197, so there is no black writing. That value is the edge of a grey band under one mark on page 8; the
-other areas show plain paper or a plain background tint. The characters stored in or behind the black areas
-of this document are dashes, dots, block signs and a few single letters, no words. The only other covered
-area in the corpus is artwork in the page header of the CISA report, not a redaction.
+In this corpus (58 PDFs, 269 pages, 311 placed images) the "NICA Foreign Threats to 2020 US Election" of 19
+August 2020 has 37 such areas, on pages 2 to 8. It is filed twice, as identical files. The number depends on
+the rule: one that also takes smaller pieces counts more. The darkest pixel under any of them has the value
+197 of 255, so there is no dark writing in the measured part. That value is in a grey band under one mark on
+page 8, which is the top edge of the grey background of the chart's legend, just below the mark. The file also
+lists every character positioned inside a black area: 174, or 87 in each copy of this document, and none
+elsewhere. They are dashes, dots, block characters and a few single letters ("I", "III", "ŷ"), no words. The
+only other covered area in the corpus is artwork in the page header of the CISA report, not a redaction.
 
 The result is `checks/image_layers.json`. It is not under `data/`, because a new file there would change
 `manifest.json` and break its July timestamp proof. `trust_but_verify.py` runs the test in both modes and
@@ -137,7 +138,7 @@ tool versions, repeatability), as follows:
 |---|---|
 | Collection | Official source URLs, sizes, and download date recorded in `manifest.json`; acquisition over TLS |
 | Preservation | SHA-256 at intake; archives re-fetchable and hash-checked by `fetch_sources.py`; hashes of every file under `data/` in the manifest |
-| Verification | Byte-identical re-derivation of every published output on an independent machine (`trust_but_verify.py`; weekly CI) |
+| Verification | Re-derivation of every published output (`trust_but_verify.py`; weekly CI): metadata byte-identical and OCR text at its similarity threshold on independent machines; the image test within its stated tolerance, so far on one computer |
 | Analysis | Findings separated by evidentiary tier; interpretation fenced with steelman + falsification tests; adversarial [RED-TEAM.md](RED-TEAM.md) pass |
 
 **Scope of the provenance findings — and what would overturn them.** The macOS artifacts (quarantine

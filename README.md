@@ -57,9 +57,13 @@ python scripts/trust_but_verify.py       # fetch → hash-check → re-run pipel
 
 It downloads the official archives, verifies their SHA-256 against `manifest.json`, re-runs the entire
 analysis in a temporary workspace, and compares every output against the published `data/` and `checks/` — then
-prints a PASS/FAIL table. `--fast` skips OCR (~2 min instead of ~15). A weekly CI run does the same thing in
+prints a PASS/FAIL table. `--fast` skips OCR (~2 min instead of ~15; 30 seconds on the 2024 desktop below, with the image test). A weekly CI run does the same thing in
 public, so this repo also acts as a **canary**: if the official source files are ever modified or removed,
 the badge above goes red.
+
+A red badge alone is not evidence of a change: read the run log. `MISMATCH` beside an archive means that the
+downloaded bytes differ from the published hash. `NOT FETCHED` means that the site refused the request or could
+not be reached, or that the download was cut short. Other failures have other causes, which the log names.
 
 To build the original pinned set, the one that produced the published results, check out `v1.0.0` first.
 
@@ -79,6 +83,8 @@ record rather than a claim:
 | Ubuntu 24.04 (WSL2, kernel 6.18) | Zen 5, 2024 — **same CPU as the row above** | full pipeline incl. OCR + 12 unit tests, from a **fresh clone**, identical Python 3.14.7 | 29/29 — **16 of 16** OCR byte-identical |
 | windows 10.0.26100.9711 | AMD Ryzen 9 9900X 12-Core Processor | fast from a fresh clone + fresh venv, head 647b100 | PASS · manifest 26/26 · receipt 3e491cde-5900-4d76-930e-fa1231875fda |
 | windows 10.0.19044.7807 | Intel(R) Core(TM) i5-3570K CPU @ 3.40GHz | fast from a fresh clone + fresh venv, head 647b100 | PASS · manifest 26/26 · receipt d66084a2-0b33-4eac-86de-0adbd937cf5c |
+
+The 29/29 rows are from before the image test was added; a full run now makes 30 checks.
 
 ### It is the CPU, not the operating system
 

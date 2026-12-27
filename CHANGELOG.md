@@ -11,14 +11,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is da
   so `manifest.json` and its timestamp proof do not change.
 - `.verify/config.json` declares a `reproduce` block (command, `--fast` variant, requirements, manifest, hardware class) so any fresh-clone runner can re-run `trust_but_verify.py` and re-check the published files' manifest hashes in the clone.
 ### Fixed
-- Two published statements were wrong for one document, the NICA of 19 August 2020, which is filed twice: that scanned
-  redactions are single flattened images, and that pages with several images hold only logos and seals, not redaction
-  boxes over a page image.
-  - How it was found: an outside review noticed that the pages named an image-layer test that no script here performed.
-  - What the new test shows: in that document several dozen black areas are separate objects over the page image, and the
-    image under them is blank. No other document has a redaction of this kind among the marks the test can see.
-  - The conclusion stands: no meaningful text was recoverable under redaction marks. FINDINGS, METHODOLOGY, RED-TEAM,
-    LIMITATIONS and the dashboard now state what was tested and what was found.
+- Corrected on 2026-12-27: from v1.0.0 (2026-07-19) until this correction, FINDINGS, LIMITATIONS, METHODOLOGY and
+  RED-TEAM said that an image-layer test had been run. No script here performed it. The `v1.0.0` tag keeps the old text.
+  - Two statements were also wrong for one document, the NICA of 19 August 2020, which is filed twice: that scanned
+    redactions are "single flattened images" (FINDINGS and the dashboard), and that pages with several images hold only
+    logos and seals, not redaction boxes over a page image (the dashboard).
+  - How it was found: an automated review of this repository on 2026-12-26.
+  - What the new test shows: in that document several dozen black areas are separate objects over the page image. The
+    image under them shows no dark marks where it was measured (darkest pixel 197 of 255). No other document has a
+    redaction of this kind among the marks the test can see: black, and at least about 8 by 6 points.
+  - The conclusion stands: no meaningful text was recoverable under redaction marks. FINDINGS, METHODOLOGY,
+    LIMITATIONS and the dashboard now state what was tested and what was found; RED-TEAM keeps its July wording with a
+    dated correction below it.
 - The weekly CI run now downloads the four source archives again and compares them with `manifest.json`. Before, it
   could reuse a cached copy, and then it did not contact the source site and could not notice a changed or removed
   file. Manual runs also download; push runs still use the cache.

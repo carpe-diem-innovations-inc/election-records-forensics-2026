@@ -7,13 +7,15 @@
     "A covered area is a part of a black area where an image placed on the page is itself brighter than 90, so something painted later hides the image. Dark strokes narrower than 9 pixels inside it are kept as part of it. A block of 12 x 8 pixels must fit in it and it must hold at least 150 pixels.",
     "brightness describes the covered image inside the area, 6 pixels (about 3 points) in from the edge, because image compression blurs the edge: darkest pixel, brightest pixel, and spread (standard deviation). Black writing under a mark gives a dark darkest pixel and a large spread. null means the area is too small to measure.",
     "box is left, top, right, bottom in PDF points from the top left corner of the page. image is the image's position in the drawing order of the page, from 0.",
-    "characters_in_black_areas lists text whose centre lies inside a black area, one entry per area, font and colour, with at most the first 12 characters."
+    "characters_in_black_areas lists text whose centre lies inside a black area, one entry per area, font and colour, with all its characters."
   ],
   "limits": [
     "Marks that are not black are not seen.",
     "Black areas smaller than about 8 x 6 points are not seen.",
     "Where the image is dark under a mark, the area counts as part of the image, not as covered.",
     "Image masks without colour of their own are skipped and counted.",
+    "Images are measured after resampling to 150 dpi, not at their own resolution.",
+    "Images are laid out by their bounding box, as upright, unclipped and opaque.",
     "The figures do not read the image. They show whether dark marks are present under the area.",
     "The number of covered areas depends on this rule. A rule that takes smaller pieces counts more."
   ],
