@@ -4,10 +4,10 @@
   "visibility": "PUBLIC",
   "visibility_assumed": false,
   "visibility_source": "gh",
-  "head": "69ff4310176b985a92ad43dbbd2d7ee2ff7a4b35",
-  "content_id": "9731c66f7632a0055d09951bc1a076f98bab657fce8ce12e297c2c12d963071a",
+  "head": "7a2071cb0dd9d863ae3263d28444d5917e3c34b2",
+  "content_id": "007487f50bcdb01cf64e8ea4ac329bfcd95ebebd0d82d17ddea8f167869b7bf8",
   "branch": "claims-and-canary",
-  "verified_at": "2026-12-27T12:26:42.2637670-05:00",
+  "verified_at": "2026-12-27T12:47:05.6437130-05:00",
   "ran_on": "windows-26100.10253",
   "stages": {
     "works": {
@@ -35,7 +35,7 @@
             "state": "loaded"
           },
           "hit_count": 0,
-          "commits_read": 25,
+          "commits_read": 28,
           "tags_read": 1,
           "range": "HEAD --branches --tags --not --remotes=origin",
           "origin_refs": 5,
@@ -79,17 +79,17 @@
     "elsewhere": {
       "status": "pending",
       "proved_on": null,
-      "reason": "no CI run recorded for 69ff4310176b985a92ad43dbbd2d7ee2ff7a4b35",
-      "sha": "69ff4310176b985a92ad43dbbd2d7ee2ff7a4b35"
+      "reason": "no CI run recorded for 7a2071cb0dd9d863ae3263d28444d5917e3c34b2",
+      "sha": "7a2071cb0dd9d863ae3263d28444d5917e3c34b2"
     }
   },
   "marks": {
     "local_verify": {
       "state": "present",
-      "commit": "69ff4310176b985a92ad43dbbd2d7ee2ff7a4b35",
-      "content_id": "9731c66f7632a0055d09951bc1a076f98bab657fce8ce12e297c2c12d963071a",
-      "verified_commit": "69ff4310176b985a92ad43dbbd2d7ee2ff7a4b35",
-      "ran_at": "2026-12-27T12:26:41.7640980-05:00",
+      "commit": "7a2071cb0dd9d863ae3263d28444d5917e3c34b2",
+      "content_id": "007487f50bcdb01cf64e8ea4ac329bfcd95ebebd0d82d17ddea8f167869b7bf8",
+      "verified_commit": "7a2071cb0dd9d863ae3263d28444d5917e3c34b2",
+      "ran_at": "2026-12-27T12:47:05.2064390-05:00",
       "ran_on": "windows-26100.10253",
       "works": "pass",
       "safe": "pass",
@@ -98,13 +98,13 @@
     },
     "github_run": {
       "state": "absent",
-      "commit": "69ff4310176b985a92ad43dbbd2d7ee2ff7a4b35",
+      "commit": "7a2071cb0dd9d863ae3263d28444d5917e3c34b2",
       "workflow": "verify",
       "kind": "unknown",
       "run_id": 0,
       "green_runs": 0,
       "read": "GitHub: the runs of this commit, and the machine of each green one",
-      "why": "GitHub has no green 'verify' run for the head 69ff4310176b"
+      "why": "GitHub has no green 'verify' run for the head 7a2071cb0dd9"
     }
   }
 }
