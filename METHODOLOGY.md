@@ -127,7 +127,7 @@ stops if any digest differs.
 packages that affect output. Directory traversal is explicitly sorted and every writer emits LF newlines,
 so the metadata outputs are byte-identical across operating systems and filesystems. A weekly CI run
 re-derives the entire published dataset from the source archives on a GitHub-hosted Linux runner (pinned
-Python 3.14, pinned dependencies) and compares byte-for-byte.
+Python 3.14, pinned dependencies) and compares as listed in step 4 and in the table above.
 
 **Standards mapping.** For readers who evaluate open-source evidence against published standards, the
 pipeline maps onto the phases of the Berkeley Protocol on Digital Open Source Investigations, and onto
