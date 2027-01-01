@@ -5,10 +5,13 @@ Reproducibility anchor: this repo does NOT redistribute the source PDFs. This sc
 from the official whitehouse.gov URLs and checks the exact bytes. If a hash does not match, the
 official file has changed since analysis — stop and note it.
 
+An archive already in the corpus folder with the right SHA-256 is used as it is, without asking the
+site. To check the official files themselves, start with an empty corpus folder: the weekly CI run does.
+
 Usage:
     python scripts/fetch_sources.py            # -> ./corpus (or $EI_CORPUS)
 """
-import os, sys, json, hashlib, urllib.request, zipfile
+import os, sys, json, time, hashlib, shutil, urllib.error, urllib.request, zipfile
 
 if sys.version_info < (3, 11):
     sys.exit("Python >= 3.11 required (zip entry names are decoded as UTF-8 via metadata_encoding).")
@@ -29,15 +32,49 @@ def sha256(path):
             h.update(chunk)
     return h.hexdigest()
 
+ATTEMPTS = 3        # per archive; only temporary failures are tried again
+RETRY_WAIT = 30     # seconds before the second attempt, doubled before the third
+PAUSE = 5           # seconds between two downloads
+
+def download(url, dest):
+    """Fetch url into dest. Return None, or the reason it could not be fetched."""
+    part = dest + ".part"
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r, open(part, "wb") as f:
+                shutil.copyfileobj(r, f)
+                want = r.headers.get("Content-Length")
+            if want is None or os.path.getsize(part) == int(want):
+                os.replace(part, dest)
+                return None
+            reason, temporary = "download was cut short", True
+        except urllib.error.HTTPError as e:
+            reason, temporary = f"HTTP {e.code}", e.code == 429 or e.code >= 500
+        except OSError as e:  # URLError, timeouts, dropped connections
+            reason, temporary = str(e), True
+        if os.path.exists(part):
+            os.remove(part)
+        if not temporary or attempt == ATTEMPTS:
+            return reason
+        time.sleep(RETRY_WAIT * attempt)
+
 def main():
     man = json.load(open(MANIFEST, encoding="utf-8"))
     os.makedirs(CORPUS, exist_ok=True)
     ok = True
+    downloads = 0
     for a in man["source_archives"]:
         dest = os.path.join(CORPUS, a["filename"])
         if not os.path.exists(dest) or sha256(dest) != a["sha256"]:
             print(f"downloading {a['filename']} ...", flush=True)
-            urllib.request.urlretrieve(a["url"], dest)
+            if downloads:
+                time.sleep(PAUSE)
+            downloads += 1
+            reason = download(a["url"], dest)
+            if reason:
+                ok = False
+                print(f"  NOT FETCHED  {a['filename']}: {reason}")
+                continue
         got = sha256(dest)
         size = os.path.getsize(dest)
         match = (got == a["sha256"]) and (size == a["bytes"])
@@ -46,7 +83,7 @@ def main():
         if not match:
             print(f"     expected {a['sha256']} ({a['bytes']} bytes)\n     got      {got} ({size} bytes)")
     if not ok:
-        print("\nWARNING: one or more hashes did not match — NOT extracting.")
+        print("\nWARNING: one or more archives did not match or could not be fetched — NOT extracting.")
         sys.exit(1)
     print("\nAll archives verified. Extracting (preserving macOS residue) ...")
     os.makedirs(EXTRACT, exist_ok=True)

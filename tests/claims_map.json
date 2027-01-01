@@ -1,5 +1,5 @@
 {
-  "_comment": "Claim map for scripts/claims_lint.py. Each claim: a data accessor ('file:dotted.path|filter'; files: cf = data/metadata/consolidated_findings.json, manifest = manifest.json; filters: len, sumvalues, count_prefix:<p>; 'derived:' = computed in claims_lint.py) plus the prose patterns (one capture group = the number, word forms accepted) that must agree with it. 'expect' pins a value so CI fails on silent drift; 'also_equals' asserts two data sources agree.",
+  "_comment": "Claim map for scripts/claims_lint.py. Each claim: a data accessor ('file:dotted.path|filter'; files: cf = data/metadata/consolidated_findings.json, manifest = manifest.json, layers = checks/image_layers.json; filters: len, sumvalues, count_prefix:<p>; 'derived:' = computed in claims_lint.py) plus the prose patterns (one capture group = the number, word forms accepted) that must agree with it. 'expect' pins a value so CI fails on silent drift; 'also_equals' asserts two data sources agree.",
   "claims": [
     {
       "id": "pdf-documents-58",
@@ -70,6 +70,51 @@
       "source": "cf:redaction.docs_scanned",
       "occurrences": [
         {"file": "docs/dashboard.html", "pattern": ">(\\d+) documents tested<"}
+      ]
+    },
+    {
+      "id": "image-test-pdfs-58",
+      "source": "layers:counts.pdfs",
+      "also_equals": ["cf:counts.pdf_documents"],
+      "occurrences": [
+        {"file": "FINDINGS.md", "pattern": "painted over page images \\((\\d+) PDFs"},
+        {"file": "METHODOLOGY.md", "pattern": "In this corpus \\((\\d+) PDFs"}
+      ]
+    },
+    {
+      "id": "image-test-pages-269",
+      "source": "layers:counts.pages",
+      "also_equals": ["cf:counts.total_pages"],
+      "occurrences": [
+        {"file": "FINDINGS.md", "pattern": "58 PDFs, (\\d+) pages\\)"},
+        {"file": "METHODOLOGY.md", "pattern": "58 PDFs, (\\d+) pages, 311 placed images"}
+      ]
+    },
+    {
+      "id": "image-test-placed-images-311",
+      "source": "layers:counts.placed_images",
+      "occurrences": [
+        {"file": "METHODOLOGY.md", "pattern": "269 pages, (\\d+) placed images"}
+      ]
+    },
+    {
+      "id": "image-test-covered-areas-per-copy-37",
+      "source": "layers:files_with_covered_areas.[1].covered_areas",
+      "also_equals": ["layers:files_with_covered_areas.[2].covered_areas"],
+      "occurrences": [
+        {"file": "METHODOLOGY.md", "pattern": "has (\\d+) such areas, on pages 2 to 8"},
+        {"file": "FINDINGS.md", "pattern": "where (\\d+) black areas are separate objects"}
+      ]
+    },
+    {
+      "id": "image-test-darkest-pixel-197",
+      "source": "layers:files_with_covered_areas.[1].darkest_pixel_under_any_area",
+      "also_equals": ["layers:files_with_covered_areas.[2].darkest_pixel_under_any_area"],
+      "occurrences": [
+        {"file": "METHODOLOGY.md", "pattern": "value\\s+(\\d+)\\s+of\\s+255,\\s+so\\s+there\\s+is\\s+no\\s+dark\\s+writing"},
+        {"file": "FINDINGS.md", "pattern": "darkest\\s+pixel\\s+is\\s+(\\d+)\\s+of\\s+255"},
+        {"file": "RED-TEAM.md", "pattern": "darkest pixel (\\d+) of 255"},
+        {"file": "docs/dashboard.html", "pattern": "darkest pixel (\\d+) of 255"}
       ]
     },
     {

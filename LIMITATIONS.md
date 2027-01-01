@@ -10,10 +10,19 @@ Read this before citing anything here.
 - **OCR is imperfect.** Scanned pages were read by OCR; character errors occur, especially in proper names.
   Verify any quote against the source image before relying on it. Proper names in the intelligence memos are
   OCR-read and should be confirmed against the official record.
-- **Redaction conclusions are scoped.** "Redactions held" means *no recoverable content under the standard
-  vectors tested* (selectable text under marks, un-flattened image layers, incremental-revision recovery).
-  Burned-in raster redaction is unrecoverable by definition; we confirm it is single-image but do not audit
-  beyond that.
+- **Redaction conclusions are scoped.** "Redactions held" means *no recoverable content under the tests
+  run here* (selectable text under marks, black areas painted over page images, incremental-revision
+  recovery). Redaction that is part of the page image is not audited further.
+- **The image test (`image_layers.py`) has limits of its own.**
+  - It does not see marks that are not black, or black marks smaller than about 8 by 6 points. Smaller
+    painted-over pieces exist in the one document with separate marks, and they are not measured.
+  - Where the image itself is dark under a mark, the area counts as part of the image.
+  - It measures the image after resampling to 150 dpi, not at its own resolution, and leaves out about 3 points
+    along each edge of an area.
+  - It assumes that images are upright, unclipped and opaque. In this corpus three scanned pages are tilted by
+    less than half a degree, three small icons are flipped, and some artwork has transparent parts; no image
+    is cut by a clipping path. This was looked up once, on 2026-12-27; no script here checks it.
+  - It skipped two image masks, one in each copy of the same document.
 - **Tier 2 depends on third parties.** Fact-check verdicts rest on cited external reporting, court records,
   and research organizations current as of July 2026. If those sources are wrong or updated, revisit.
 - **Zip entry names are decoded as UTF-8.** Some entries in the official archives lack the zip UTF-8 flag;

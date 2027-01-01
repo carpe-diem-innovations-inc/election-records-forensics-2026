@@ -35,6 +35,12 @@ burned-in raster text is unrecoverable *by definition* so "sound" there is untes
 **TIGHTEN** → "No recoverable text was found beneath redactions via the standard vectors tested; scanned
 redactions appear flattened (burned-in), which we can confirm as single-image but not audit further."
 
+*Correction, 2026-12-27:* the "multi-image overlays" test named above was not performed by any script here
+until `image_layers.py` was added on this date, and "single-image" was wrong for one document. In the NICA of
+19 August 2020 (filed twice), several dozen black areas are separate objects over the page image. The image
+under them shows no dark marks where it was measured (darkest pixel 197 of 255). This review should have
+caught that.
+
 **6. "200M records" = a 2016 dataset (T1/T2).**
 Refutation: are we sure the WHTF statement's "200 million" is the *same* number as the memo's
 204,822,241? We are linking a public figure to the "200M Voter Records" memo's own text. Strong but not

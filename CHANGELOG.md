@@ -5,7 +5,33 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is da
 
 ## [Unreleased]
 ### Added
+- `scripts/image_layers.py`, an image-layer test: it finds black areas painted over a page image and measures what the
+  image holds under them. Its result is `checks/image_layers.json`. `trust_but_verify.py` runs it in both modes and
+  compares the result; METHODOLOGY step 4 says what must be equal and what has a tolerance. The file is outside `data/`,
+  so `manifest.json` and its timestamp proof do not change.
 - `.verify/config.json` declares a `reproduce` block (command, `--fast` variant, requirements, manifest, hardware class) so any fresh-clone runner can re-run `trust_but_verify.py` and re-check the published files' manifest hashes in the clone.
+### Fixed
+- Corrected on 2026-12-27: from v1.0.0 (2026-07-19) until this correction, FINDINGS, LIMITATIONS, METHODOLOGY and
+  RED-TEAM said that an image-layer test had been run. No script here performed it. The `v1.0.0` tag keeps the old text.
+  - Two statements were also wrong for one document, the NICA of 19 August 2020, which is filed twice: that scanned
+    redactions are "single flattened images" (FINDINGS and the dashboard), and that pages with several images hold only
+    logos and seals, not redaction boxes over a page image (the dashboard).
+  - How it was found: an automated review of this repository on 2026-12-26.
+  - What the new test shows: in that document several dozen black areas are separate objects over the page image. The
+    image under them shows no dark marks where it was measured (darkest pixel 197 of 255). No other document has a
+    redaction of this kind among the marks the test can see: black, and at least about 8 by 6 points.
+  - The conclusion stands: no meaningful text was recoverable under redaction marks. FINDINGS, METHODOLOGY,
+    LIMITATIONS and the dashboard now state what was tested and what was found; RED-TEAM keeps its July wording with a
+    dated correction below it.
+- The weekly CI run now downloads the four source archives again and compares them with `manifest.json`. Before, it
+  could reuse a cached copy, and then it did not contact the source site and could not notice a changed or removed
+  file. Manual runs also download; push runs still use the cache.
+- `fetch_sources.py` waits between downloads, tries a temporary failure at most three times, and checks all four
+  archives before it stops, naming each one that is missing or different.
+- `consolidate.py` stops if a PDF could not be read, instead of counting it as a file without findings. No published
+  record has such an error.
+- `pdf_forensics.py` fills in a missing time of day as 00:00:00, not 01:01:01. No published record had one.
+- The final check for withheld files in `trust_but_verify.py` knows every name that `scrub_and_pack.py` leaves out.
 ### Changed
 - `.verify/config.json`: the local check now runs in an environment built from this `requirements.txt` and fails if an
   installed version differs from its pin; the receipt shows the Pillow version it ran on.

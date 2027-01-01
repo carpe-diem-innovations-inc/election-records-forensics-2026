@@ -32,7 +32,7 @@ def pdf_dates(s):
     if not s: return None
     m = re.match(r"D?:?(\d{4})(\d{2})?(\d{2})?(\d{2})?(\d{2})?(\d{2})?", str(s))
     if not m: return str(s)
-    y,mo,da,h,mi,se = [g or "01" for g in m.groups()]
+    y,mo,da,h,mi,se = [g or d for g, d in zip(m.groups(), ("", "01", "01", "00", "00", "00"))]
     tzmatch = re.search(r"([+\-Z]\d{0,2}'?\d{0,2}'?)$", str(s))
     tz = tzmatch.group(1) if tzmatch else ""
     return f"{y}-{mo}-{da}T{h}:{mi}:{se}{tz}"
